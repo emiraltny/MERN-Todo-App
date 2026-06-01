@@ -31,8 +31,9 @@ This project implements complete **CRUD** (Create, Read, Update, Delete) operati
 
 ---
 
-## Repository Structure (Monorepo)
+## 📂 Repository Structure (Monorepo)
 
+```text
 mern-todo-app/
 |-- TODO-FRONTEND/          # React + Vite Frontend Application
 |   |-- src/
@@ -41,10 +42,12 @@ mern-todo-app/
 |   |-- package.json
 |   |-- .gitignore
 |-- TODO-BACKEND/           # Node.js + Express Backend API
-    |-- Todo.js             # Mongoose Schema definition
-    |-- index.js            # Express server configuration and API routes
-    |-- package.json
-    |-- .gitignore
+|   |-- Todo.js             # Mongoose Schema definition
+|   |-- index.js            # Express server configuration and API routes
+|   |-- package.json
+|   |-- .env                # Environment variables (needs to be created)
+|   |-- .gitignore
+```
 
 ---
 
@@ -53,30 +56,50 @@ mern-todo-app/
 Follow these steps to run the entire application locally on your machine.
 
 1. Clone the Repository
+```bash
 git clone <your-repository-link>
 cd mern-todo-app
+```
 
 2. Backend Setup
 Navigate to the backend directory:
+```bash
 cd TODO-BACKEND
+```
 
 Install dependencies:
+```bash
 npm install
+```
+
+**Configure Environment Variables:**
+Create a `.env` file in the `TODO-BACKEND` directory and add your MongoDB connection string:
+```env
+MONGO_URI=your_mongodb_connection_string_here
+```
 
 Start the Node.js server:
+```bash
 node index.js
+```
 
-The server will spin up and connect to MongoDB Atlas at http://localhost:3000
+The server will spin up and connect to MongoDB Atlas at `http://localhost:3000`
 
 3. Frontend Setup
 Open a new terminal window and navigate to the frontend directory:
+```bash
 cd TODO-FRONTEND
+```
 
 Install dependencies:
+```bash
 npm install
+```
 
 Start the Vite development server:
+```bash
 npm run dev
+```
 
 Open your browser and navigate to http://localhost:5173 to view the app!
 
